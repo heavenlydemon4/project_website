@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact - Time Alive Calculator</title>
+  <link rel="stylesheet" href="Skin.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Contact</h1>
+    <form id="contact-form">
+      <label for="name">Name:</label>
+      <input type="text" id="name" required>
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+      <label for="message">Message:</label>
+      <textarea id="message" rows="5" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <div id="contact-result" style="margin-top:20px;"></div>
+    <a href="body.html" style="display:block; margin-top:30px; color:#4ecdc4;">&larr; Back to Calculator</a>
+  </div>
+  <script>
+    document.getElementById('contact-form').onsubmit = function(e) {
+      e.preventDefault();
+      document.getElementById('contact-result').innerHTML = 'Thank you for your message! (Demo only)';
+      this.reset();
+    };
+  </script>
+</body>
+</html>

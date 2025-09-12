@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About - Time Alive Calculator</title>
+  <link rel="stylesheet" href="Skin.css">
+</head>
+<body>
+  <div class="container">
+    <h1>About This Site</h1>
+    <div id="about-content"></div>
+    <a href="body.html" style="display:block; margin-top:30px; color:#4ecdc4;">&larr; Back to Calculator</a>
+  </div>
+  <script src="Purpose.js"></script>
+  <script>
+    // Use Purpose.js to fill in the about section
+    if (typeof getPurpose === 'function') {
+      document.getElementById('about-content').innerHTML = getPurpose();
+    } else {
+      document.getElementById('about-content').innerHTML = "This site helps you discover how long you've been alive and learn fun facts about your birthday!";
+    }
+  </script>
+</body>
+</html>

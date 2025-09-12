@@ -1,0 +1,16 @@
+/* animations.css - Custom animations for menu and results */
+#side-menu {
+  transition: left 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+#side-menu.open {
+  box-shadow: 4px 0 20px rgba(0,0,0,0.12);
+}
+#result {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+#result.show {
+  opacity: 1;
+  transform: translateY(0);
+}

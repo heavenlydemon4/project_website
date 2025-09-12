@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Time Alive Calculator</title>
+  <link rel="stylesheet" href="Skin.css">
+  <link rel="stylesheet" href="animations.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #acb6e5);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    label {
+      margin-top: 15px;
+      display: block;
+      color: #444;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      transition: border 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #74ebd5;
+      outline: none;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      background: #74ebd5;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #4ecdc4;
+    }
+
+    #result {
+      margin-top: 30px;
+      background-color: #f7f7f7;
+      border-left: 5px solid #4ecdc4;
+      padding: 20px;
+      border-radius: 6px;
+      font-size: 16px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      button {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hamburger Menu Icon -->
+  <div id="menu-icon" onclick="toggleMenu()">
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+  </div>
+
+  <!-- Slide-out Menu -->
+  <nav id="side-menu">
+    <ul>
+      <li><a href="body.html">Time Alive Calculator</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Time Alive Calculator</h1>
+
+      <p style="text-align:center; color:#666; margin-bottom:20px; font-size:16px;">
+        Discover how long you've been alive in years, months, days, hours, and minutes! Enter your birth date to see your time on Earth calculated instantly.
+      </p>
+
+  <form id="calc-form" onsubmit="event.preventDefault(); calculateTimeAlive();" aria-label="Time Alive Calculator">
+      <label for="day">Day of Birth:</label>
+  <input type="number" id="day" min="1" max="31" placeholder="Enter day (1–31)" aria-label="Day of Birth">
+
+      <label for="month">Month of Birth:</label>
+  <input type="number" id="month" min="1" max="12" placeholder="Enter month (1–12)" aria-label="Month of Birth">
+
+      <label for="year">Year of Birth:</label>
+  <input type="number" id="year" min="1900" max="2100" placeholder="Enter year (e.g. 2000)" aria-label="Year of Birth">
+
+      <button type="submit">Calculate</button>
+    </form>
+  <div id="result" class="result"></div>
+    <div id="loading-indicator" style="display:none; text-align:center; margin-top:20px;">
+      <div class="spinner"></div>
+      <div style="color:#4ecdc4; font-size:18px; margin-top:10px;">Calculating your time alive...</div>
+    </div>
+  </div>
+
+  <footer id="site-footer">
+    &copy; 2025 Alfe L. Rica. All rights reserved.
+  </footer>
+
+  <script src="funfacts.js"></script>
+  <script src="storage.js"></script>
+  <script src="accessibility.js"></script>
+  <script>
+    // Hamburger menu toggle
+    function toggleMenu() {
+      document.getElementById('side-menu').classList.toggle('open');
+      document.getElementById('menu-icon').classList.toggle('open');
+    }
+
+    // Prefill form if data exists
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.loadBirthInput) {
+        const { day, month, year } = window.loadBirthInput();
+        if (day) document.getElementById('day').value = day;
+        if (month) document.getElementById('month').value = month;
+        if (year) document.getElementById('year').value = year;
+      }
+    });
+
+    function calculateTimeAlive() {
+      const day = parseInt(document.getElementById('day').value);
+      const month = parseInt(document.getElementById('month').value);
+      const year = parseInt(document.getElementById('year').value);
+      const resultDiv = document.getElementById('result');
+      const loadingDiv = document.getElementById('loading-indicator');
+
+      // Save input
+      if (window.saveBirthInput) window.saveBirthInput(day, month, year);
+
+      // Hide result, show loading
+      resultDiv.classList.remove('show');
+      resultDiv.style.display = 'none';
+      loadingDiv.style.display = 'block';
+
+      setTimeout(function() {
+        // After 4 seconds, hide loading, show result
+        loadingDiv.style.display = 'none';
+        resultDiv.style.display = 'block';
+        setTimeout(() => resultDiv.classList.add('show'), 10);
+
+        if (!day || !month || !year) {
+          resultDiv.innerHTML = "<strong>Please enter a valid day, month, and year.</strong>";
+          return;
+        }
+
+        const birthDate = new Date(year, month - 1, day);
+        const now = new Date();
+
+        if (birthDate > now) {
+          resultDiv.innerHTML = "<strong>You haven't been born yet! 😅</strong>";
+          return;
+        }
+
+        const diffMs = now - birthDate;
+
+        const seconds = Math.floor(diffMs / 1000);
+        const minutes = Math.floor(diffMs / (1000 * 60));
+        const hours = Math.floor(diffMs / (1000 * 60 * 60));
+        const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        const weeks = Math.floor(days / 7);
+        const months = Math.floor((days / 365.25) * 12);
+        const years = Math.floor(days / 365.25);
+
+        // Fun fact: Use funfacts.js if available
+        let funFact = "";
+        if (window.getFunFact) {
+          const fact = window.getFunFact(month, day);
+          if (fact) funFact = `<br><br><em>Fun fact: ${fact}</em>`;
+        }
+
+        resultDiv.innerHTML = `
+          <strong>You have been alive for:</strong><br><br>
+          <strong>${years}</strong> years<br>
+          <strong>${months}</strong> months<br>
+          <strong>${weeks}</strong> weeks<br>
+          <strong>${days.toLocaleString()}</strong> days<br>
+          <strong>${hours.toLocaleString()}</strong> hours<br>
+          <strong>${minutes.toLocaleString()}</strong> minutes<br>
+          <strong>${seconds.toLocaleString()}</strong> seconds
+          ${funFact}
+        `;
+      }, 4000);
+    }
+  </script>
+
+  <style>
+    .spinner {
+      margin: 0 auto;
+      width: 40px;
+      height: 40px;
+      border: 5px solid #e0f7fa;
+      border-top: 5px solid #4ecdc4;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      flex: 1 0 auto;
+    }
+    #site-footer {
+      flex-shrink: 0;
+      text-align: center;
+      margin-top: 40px;
+      color: #888;
+      font-size: 14px;
+      padding: 20px 0 10px 0;
+      background: none;
+    }
+    #menu-icon {
+      position: fixed;
+      top: 30px;
+      left: 30px;
+      width: 35px;
+      height: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      z-index: 1001;
+    }
+    .bar {
+      width: 100%;
+      height: 5px;
+      background: #4ecdc4;
+      border-radius: 3px;
+      transition: 0.4s;
+    }
+    #menu-icon.open .bar:nth-child(1) {
+      transform: rotate(45deg) translate(7px, 7px);
+    }
+    #menu-icon.open .bar:nth-child(2) {
+      opacity: 0;
+    }
+    #menu-icon.open .bar:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -7px);
+    }
+    #side-menu {
+      position: fixed;
+      left: -220px;
+      top: 0;
+      width: 200px;
+      height: 100%;
+      background: #fff;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.08);
+      padding-top: 80px;
+      transition: left 0.3s;
+      z-index: 1000;
+    }
+    #side-menu.open {
+      left: 0;
+    }
+    #side-menu ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    #side-menu li {
+      margin: 25px 0;
+      text-align: left;
+    }
+    #side-menu a {
+      color: #4ecdc4;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+      padding: 8px 20px;
+      display: block;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    #side-menu a:hover {
+      background: #e0f7fa;
+    }
+    @media (max-width: 600px) {
+      #menu-icon {
+        top: 18px;
+        left: 18px;
+        width: 30px;
+        height: 24px;
+      }
+      #side-menu {
+        width: 160px;
+        padding-top: 60px;
+      }
+      #side-menu a {
+        font-size: 16px;
+      }
+    }
+  </style>
+
+</body>
+</html>
